@@ -23,7 +23,8 @@ export function App() {
   const [selectedTrain, setSelectedTrain] = useState<Train>(mockTrains[0]);
   const [selectedZone, setSelectedZone] = useState<string>('ALL');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(false); // Light Mode workspace with Dark Navy Sidebar as main theme!
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+  const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
 
   const unacknowledgedAlertsCount = mockAlerts.filter((a) => !a.acknowledged).length;
 
@@ -36,6 +37,8 @@ export function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         alertCount={unacknowledgedAlertsCount}
+        isMobileOpen={isMobileOpen}
+        setIsMobileOpen={setIsMobileOpen}
       />
 
       {/* Main Workspace Area */}
@@ -49,10 +52,11 @@ export function App() {
           onOpenAlerts={() => setActiveTab('alerts')}
           isDarkMode={isDarkMode}
           setIsDarkMode={setIsDarkMode}
+          setIsMobileOpen={setIsMobileOpen}
         />
 
         {/* View Switcher Container */}
-        <main className="flex-1 overflow-y-auto custom-scrollbar">
+        <main className="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-6">
           {activeTab === 'dashboard' && (
             <DashboardView
               setActiveTab={setActiveTab}
